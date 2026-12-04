@@ -23,3 +23,9 @@ RUN a2enmod rewrite
 COPY src/ /var/www/html/
 
 EXPOSE 80
+
+# Install deps / fix permissions on start (needed because ./src is bind-mounted)
+COPY --chmod=755 docker/entrypoint.sh /usr/local/bin/app-entrypoint
+ENTRYPOINT ["app-entrypoint"]
+# Setting ENTRYPOINT resets the base image's CMD, so restate it
+CMD ["apache2-foreground"]
