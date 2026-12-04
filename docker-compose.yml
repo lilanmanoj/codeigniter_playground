@@ -7,6 +7,10 @@ services:
       - "8080:80"
     volumes:
       - ./src:/var/www/html
+    environment:
+      # This project keeps index.php/.htaccess in the project root
+      # (shared-hosting layout) instead of public/, so serve the root.
+      APACHE_DOCUMENT_ROOT: /var/www/html
     depends_on:
       - db
 
