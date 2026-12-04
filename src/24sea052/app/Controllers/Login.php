@@ -8,15 +8,12 @@ class Login extends BaseController{
 
     public function __construct()
     {
-
         $this->loginModel = new LoginModel();
         $this->session = session();
-
     }
 
     public function index()
     {
-
         if(isset($_POST['login']) && $_POST['login'] == 'login1234'){
 
             $username = $_POST['username'];
@@ -41,20 +38,16 @@ class Login extends BaseController{
                 echo "Username is not found";
             }
 
-            //echo $_POST['username'];
-            //echo $_POST['password'];
-
         }
-        return view('login/login');
 
+        return view('login/login');
     }
 
     public function logout()
-    {
-
+    
         session()->destroy();
-        return redirect()->to(base_url());
 
+        return redirect()->to(base_url());
     }
 
 }

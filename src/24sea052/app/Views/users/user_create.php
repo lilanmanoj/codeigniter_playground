@@ -1,11 +1,11 @@
 <div class="row justify-content-center align-items-center" style="min-height: 100vh;">
-    <div class="col-4">
+    <div class="col-6">
         <div class="card">
             <div class="card-header">
                 <h4>Add User</h4>
             </div>
             <div class="card-body">
-                <form id='user_form' method="POST">
+                <form action="<?= base_url('users/store') ?>" id='user_form' method="POST">
 
                     <div class="modal-body">
 

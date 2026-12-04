@@ -34,7 +34,16 @@
                 </tr>
                 </thead>
                 <tbody>
-
+                    <?php foreach($users as $user): ?>
+                        <tr>
+                            <td style="text-align:center;"><?= $user->user_id ?></td>
+                            <td style="text-align:center;"><?= $user->name_with_initials ?></td>
+                            <td style="text-align:center;"><?= $user->firstname ?></td>
+                            <td style="text-align:center;"><?= $user->lastname ?></td>
+                            <td style="text-align:center;"><?= $user->email ?></td>
+                            <td style="text-align:center;"><?= $user->username ?></td>
+                        </tr>
+                    <?php endforeach; ?>
                 </tbody>
                 <tfoot>
                 <tr>
@@ -47,7 +56,6 @@
                 </tr>
                 </tfoot>
             </table>
-
 
         </div>
 
