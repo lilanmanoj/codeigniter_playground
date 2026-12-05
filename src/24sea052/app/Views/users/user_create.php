@@ -95,8 +95,6 @@
 
                     </div>
 
-                    <input type="hidden" name="hidden_id" id="hidden_id" />
-                    <input type="hidden" name="action" id="action" value="Add" />
                     <input type="submit" name="submit" id="submit" class="btn btn-success" value="Add" />
 
                 </form>
@@ -105,7 +103,3 @@
         </div>
     </div>
 </div>
-
-
-
-

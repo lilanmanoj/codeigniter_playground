@@ -57,7 +57,43 @@ class Users extends BaseController{
 
     public function edit_user($user_id)
     {
+        $user = $this->userModel->getUserByID($user_id);
 
+        if (!$user) {
+            echo "<script>alert('User not found'); window.history.back();</script>";
+
+            return;
+        }
+
+        return view('layouts/header')
+            .view('users/user_edit', ['user' => $user])
+            .view('layouts/footer');
+    }
+
+    public function update($user_id)
+    {
+        $user = $this->userModel->getUserByID($user_id);
+
+        if (!$user) {
+            echo "<script>alert('User not found'); window.history.back();</script>";
+
+            return;
+        }
+
+        $data = [
+            'name_with_initials' => $this->request->getPost('name_with_initials'),
+            'firstname' => $this->request->getPost('firstname'),
+            'lastname' => $this->request->getPost('lastname'),
+            'email' => $this->request->getPost('email')
+        ];
+
+        $status = $this->userModel->updateUser($user_id, $data);
+
+        if($status){
+            echo "<script>alert('User updated successfully'); window.location='" . base_url('users') . "';</script>";
+        }else{
+            echo "<script>alert('User update failed'); window.history.back();</script>";
+        }
     }
 
     public function delete_user($user_id)

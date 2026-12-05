@@ -42,7 +42,7 @@ class UserModel extends Model{
         return $builder->insert($data);
     }
 
-    public function updateUser($id,$data){
+    public function updateUser($id, $data){
         $builder = $this->db->table('users')
             ->where('user_id', $id);
 

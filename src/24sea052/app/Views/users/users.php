@@ -26,6 +26,7 @@
                 <thead>
                 <tr>
                     <th style="text-align:center;">ID</th>
+                    <th style="text-align:left;">Edit</th>
                     <th style="text-align:center;">Name with Initials</th>
                     <th style="text-align:center;">First Name</th>
                     <th style="text-align:center;">Last Name</th>
@@ -37,6 +38,12 @@
                     <?php foreach($users as $user): ?>
                         <tr>
                             <td style="text-align:center;"><?= $user->user_id ?></td>
+                            <th style="text-align:left;">
+                                <a href="<?= base_url('users/edit_user/' . $user->user_id) ?>"
+                                    class="btn btn-sm btn-primary">
+                                    <span class="fas fa-edit"></span> Edit
+                                </a>
+                            </th>
                             <td style="text-align:center;"><?= $user->name_with_initials ?></td>
                             <td style="text-align:center;"><?= $user->firstname ?></td>
                             <td style="text-align:center;"><?= $user->lastname ?></td>
@@ -48,6 +55,7 @@
                 <tfoot>
                 <tr>
                     <th style="text-align:center;">ID</th>
+                    <th style="text-align:left;">Edit</th>
                     <th style="text-align:center;">Name with Initials</th>
                     <th style="text-align:center;">First Name</th>
                     <th style="text-align:center;">Last Name</th>
