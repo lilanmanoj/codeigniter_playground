@@ -27,6 +27,7 @@
                 <tr>
                     <th style="text-align:center;">ID</th>
                     <th style="text-align:left;">Edit</th>
+                    <th style="text-align:left;">Delete</th>
                     <th style="text-align:center;">Name with Initials</th>
                     <th style="text-align:center;">First Name</th>
                     <th style="text-align:center;">Last Name</th>
@@ -44,6 +45,13 @@
                                     <span class="fas fa-edit"></span> Edit
                                 </a>
                             </th>
+                            <th style="text-align:left;">
+                                <a href="<?= base_url('users/delete_user/' . $user->user_id) ?>"
+                                    class="btn btn-sm btn-danger"
+                                    onclick="return confirm('Are you sure you want to delete this user?')">
+                                    <span class="fas fa-trash"></span> Delete
+                                </a>
+                            </th>
                             <td style="text-align:center;"><?= $user->name_with_initials ?></td>
                             <td style="text-align:center;"><?= $user->firstname ?></td>
                             <td style="text-align:center;"><?= $user->lastname ?></td>
@@ -56,6 +64,7 @@
                 <tr>
                     <th style="text-align:center;">ID</th>
                     <th style="text-align:left;">Edit</th>
+                    <th style="text-align:left;">Delete</th>
                     <th style="text-align:center;">Name with Initials</th>
                     <th style="text-align:center;">First Name</th>
                     <th style="text-align:center;">Last Name</th>

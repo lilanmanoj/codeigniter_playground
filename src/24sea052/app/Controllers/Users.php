@@ -48,9 +48,9 @@ class Users extends BaseController{
 
         $status = $this->userModel->addUser($data);
 
-        if($status){
+        if($status) {
             echo "<script>alert('User created successfully'); window.location='" . base_url('users') . "';</script>";
-        }else{
+        } else {
             echo "<script>alert('User creation failed'); window.history.back();</script>";
         }
     }
@@ -89,16 +89,22 @@ class Users extends BaseController{
 
         $status = $this->userModel->updateUser($user_id, $data);
 
-        if($status){
+        if($status) {
             echo "<script>alert('User updated successfully'); window.location='" . base_url('users') . "';</script>";
-        }else{
+        } else {
             echo "<script>alert('User update failed'); window.history.back();</script>";
         }
     }
 
     public function delete_user($user_id)
     {
+        $status = $this->userModel->deleteUser($user_id);
 
+        if($status) {
+            echo "<script>alert('User deleted successfully'); window.location='" . base_url('users') . "';</script>";
+        } else {
+            echo "<script>alert('User deletion failed'); window.history.back();</script>";
+        }
     }
 
 }
